@@ -1,0 +1,154 @@
+---
+title: "Festmeterrechner"
+---
+
+## Was rechnet der Festmeterrechner?
+
+Der Rechner schätzt das Volumen von Rundholz in Festmetern (fm). Du gibst die Länge in Metern, den Mittendurchmesser in Zentimetern und die Stückzahl ein. Mit „Hinzufügen“ kommt der Stamm in die Liste. Der Rechner summiert alle Stämme der Liste.
+
+Der Rechner verwendet die Mittendurchmesser-Formel nach Huber:
+
+```text
+Volumen (fm) = π / 4 × (Durchmesser in cm / 100)² × Länge in m × Stückzahl
+```
+
+Wichtig: Das ist eine **Orientierung** und keine Werksvermessung. Rindenabzug, Übermaß, Kluppung über Kreuz und Rundungsregeln der Abrechnung sind nicht berücksichtigt.
+
+```{=html}
+<div class="calculator-card">
+  <div class="fm-inputs">
+    <label>Länge (m)<input id="fm-length" type="number" min="0" step="0.1" inputmode="decimal" placeholder="L"></label>
+    <label>Durchmesser (cm)<input id="fm-diameter" type="number" min="0" step="1" inputmode="decimal" placeholder="Ø"></label>
+    <label>Stück<input id="fm-count" type="number" min="1" step="1" inputmode="numeric" value="1"></label>
+  </div>
+
+  <div class="calculator-result">
+    <div>
+      <strong id="fm-volume">0,000 fm</strong>
+      <span>Volumen dieser Eingabe</span>
+    </div>
+  </div>
+
+  <div class="plant-toolbar fm-toolbar">
+    <button type="button" id="fm-add">Hinzufügen</button>
+    <button type="button" id="fm-clear" class="plant-remove">Liste leeren</button>
+  </div>
+
+  <div class="calculator-result">
+    <div>
+      <strong id="fm-total">0,000 fm</strong>
+      <span id="fm-total-count">0 Stämme</span>
+    </div>
+  </div>
+
+  <table class="fm-list">
+    <thead>
+      <tr><th>Länge</th><th>Ø</th><th>× N</th><th>Volumen</th><th></th></tr>
+    </thead>
+    <tbody id="fm-rows"></tbody>
+  </table>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const lengthInput = document.getElementById("fm-length");
+  const diameterInput = document.getElementById("fm-diameter");
+  const countInput = document.getElementById("fm-count");
+  const volumeNode = document.getElementById("fm-volume");
+  const totalNode = document.getElementById("fm-total");
+  const totalCountNode = document.getElementById("fm-total-count");
+  const rowsNode = document.getElementById("fm-rows");
+  const addButton = document.getElementById("fm-add");
+  const clearButton = document.getElementById("fm-clear");
+
+  const entries = [];
+
+  const formatVolume = (value) => new Intl.NumberFormat("de-AT", {
+    minimumFractionDigits: 3,
+    maximumFractionDigits: 3
+  }).format(value);
+
+  const formatNumber = (value) => new Intl.NumberFormat("de-AT", {
+    maximumFractionDigits: 2
+  }).format(value);
+
+  const calcVolume = (length, diameter, count) =>
+    Math.PI / 4 * (diameter / 100) ** 2 * length * count;
+
+  const readInput = () => {
+    const length = Math.max(0, Number(lengthInput.value || 0));
+    const diameter = Math.max(0, Number(diameterInput.value || 0));
+    const count = Math.max(1, Math.round(Number(countInput.value || 1)));
+    return { length, diameter, count, volume: calcVolume(length, diameter, count) };
+  };
+
+  const updateVolume = () => {
+    volumeNode.textContent = `${formatVolume(readInput().volume)} fm`;
+  };
+
+  const renderList = () => {
+    const total = entries.reduce((sum, entry) => sum + entry.volume, 0);
+    const count = entries.reduce((sum, entry) => sum + entry.count, 0);
+    totalNode.textContent = `Gesamt: ${formatVolume(total)} fm`;
+    totalCountNode.textContent = `${formatNumber(count)} ${count === 1 ? "Stamm" : "Stämme"}`;
+
+    rowsNode.innerHTML = "";
+    entries.forEach((entry, index) => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${formatNumber(entry.length)} m</td>
+        <td>${formatNumber(entry.diameter)} cm</td>
+        <td>${entry.count}</td>
+        <td>${formatVolume(entry.volume)} fm</td>
+        <td><button type="button" class="fm-remove" aria-label="Eintrag entfernen">×</button></td>
+      `;
+      row.querySelector(".fm-remove").addEventListener("click", () => {
+        entries.splice(index, 1);
+        renderList();
+      });
+      rowsNode.prepend(row);
+    });
+  };
+
+  const addEntry = () => {
+    const entry = readInput();
+    if (entry.length <= 0 || entry.diameter <= 0) return;
+    entries.push(entry);
+    renderList();
+    diameterInput.value = "";
+    countInput.value = "1";
+    updateVolume();
+    diameterInput.focus();
+  };
+
+  [lengthInput, diameterInput, countInput].forEach((input) => {
+    input.addEventListener("input", updateVolume);
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") addEntry();
+    });
+  });
+  addButton.addEventListener("click", addEntry);
+  clearButton.addEventListener("click", () => {
+    entries.length = 0;
+    renderList();
+  });
+
+  updateVolume();
+  renderList();
+});
+</script>
+```
+
+## Beispiel
+
+Ein Stamm mit **4 m** Länge und **30 cm** Mittendurchmesser hat:
+
+```text
+π / 4 × 0,30² × 4 = 0,283 fm
+```
+
+Die Länge bleibt nach „Hinzufügen“ stehen. So kannst du mehrere Stämme gleicher Länge schnell nacheinander erfassen.
+
+## Weiterführende Informationen
+
+Zu Festmeter, Raummeter und Einheiten siehe das [Glossar](glossar.qmd). Für eine Preisorientierung nutze den [Holzpreisrechner](kalk-holzpreisrechner.qmd).

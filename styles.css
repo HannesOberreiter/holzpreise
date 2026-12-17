@@ -160,6 +160,44 @@ main.content,
   font-weight: 700;
 }
 
+/* Festmeterrechner inputs and log list. */
+.fm-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr minmax(80px, 0.6fr);
+  gap: 0.65rem;
+}
+
+.fm-inputs label {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.fm-toolbar {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.fm-list {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.fm-list th,
+.fm-list td {
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid #dee2e6;
+  text-align: right;
+}
+
+.fm-remove {
+  border: none;
+  background: none;
+  color: #6c757d;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
 /* Section headings inside calculator result card grids. */
 .calculator-section-title {
   grid-column: 1 / -1;
@@ -315,6 +353,15 @@ body.quarto-dark .calculator-card input {
 }
 
 body.quarto-dark .calculator-result p {
+  color: #adb5bd;
+}
+
+body.quarto-dark .fm-list th,
+body.quarto-dark .fm-list td {
+  border-bottom-color: #495057;
+}
+
+body.quarto-dark .fm-remove {
   color: #adb5bd;
 }
 

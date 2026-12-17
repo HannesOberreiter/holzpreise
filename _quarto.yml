@@ -22,6 +22,7 @@ project:
     - kalk-holzpreisrechner.qmd
     - kalk-pflanzrechner.qmd
     - kalk-pflanzkosten.qmd
+    - kalk-festmeter.qmd
 
 website:
   title: "Holzpreise"
@@ -69,6 +70,8 @@ website:
             text: Pflanzrechner
           - href: kalk-pflanzkosten.qmd
             text: Pflanzkostenrechner
+          - href: kalk-festmeter.qmd
+            text: Festmeterrechner
       - href: about.qmd
         text: Über das Projekt
     right:

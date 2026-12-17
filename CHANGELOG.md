@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/HannesOberreiter/holzpreise/compare/v1.1.1...v1.2.0) (2026-12-17)
+
+
+### Features
+
+* add Festmeterrechner ([c6e4b30](https://github.com/HannesOberreiter/holzpreise/commit/c6e4b30e41cbd0f869cb299577edde72dc919a62))
+
 ## [1.1.1](https://github.com/HannesOberreiter/holzpreise/compare/v1.1.0...v1.1.1) (2026-06-11)
 
 
